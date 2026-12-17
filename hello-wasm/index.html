@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rust Wasm Hello World</title>
+
+        <style>
+            #my_container {
+                width: 300px;
+                height: 400px;
+                background-color: blueviolet;
+            }
+        </style>
+    </head>
+
+    <body>
+        <script type="module">
+        import abc, { greet} from "./pkg/hello_wasm.js";
+        async function run() {
+            await abc();
+            greet();
+        }
+        run();
+        </script>
+    </body>
+</html>
