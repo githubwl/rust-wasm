@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust 代码操作DOM示例</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        max-width: 640px;
+        margin: 4rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.7;
+        color: #1f2933;
+      }
+      .row { display: flex; gap: 0.75rem; }
+      input {
+        flex: 1;
+        padding: 0.55rem 0.75rem;
+        font-size: 1rem;
+        border: 1px solid #bcccdc;
+        border-radius: 8px;
+      }
+      button {
+        padding: 0.55rem 1rem;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+      }
+      ul { padding-left: 1.25rem; }
+      li { margin: 0.25rem 0; }
+      #status { color: #627d98; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Rust 操作 DOM</h1>
+    <p>在输入框里回车，或者点按钮。都会走 Rust。</p>
+    <p>点击 li 会删除该元素</p>
+
+    <div class="row">
+      <input id="input" placeholder="输入待办事项，回车添加" />
+      <button id="add-btn">添加</button>
+      <button id="clear-btn">清空</button>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="status">共 0 项</p>
+    
+
+    <script type="module">
+        import init, { TodoList } from "./pkg/dom.js";
+
+        async function run() {
+            await init();
+            const todo = new TodoList("list", "input", "status");
+
+            // 由 JS 主动调用 Rust 方法。
+            todo.add("第一项（JS 调用 Rust 添加）");
+            todo.add("第二项");
+
+            // 按钮点击也交给 Rust。
+            const button = document.querySelector("#add-btn");
+            button.addEventListener("click", () => {
+            const input = document.querySelector("#input");
+            todo.add(input.value);
+            input.value = "";
+            input.focus();
+            });
+
+            const clear_btn = document.querySelector("#clear-btn");
+            clear_btn.addEventListener("click", () => {
+            const input = document.querySelector("#input");
+            todo.clear();
+            input.value = "";
+            input.focus();
+            });
+
+            // 点击删除由 Rust 的 click 闭包处理，JS 不需要再注册监听。
+
+            // 方便在控制台实验：
+            //   todo.add("新事项")
+            //   todo.count()
+            //   todo.free()   ← 会触发 Rust 的 Drop，移除 keydown 监听
+            window.todo = todo;
+        }
+        run();
+    </script>
+  </body>
+</html>

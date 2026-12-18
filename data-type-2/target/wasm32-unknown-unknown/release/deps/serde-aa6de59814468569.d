@@ -1,0 +1,14 @@
+E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\deps\serde-aa6de59814468569.d: C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\build\serde-0e596813585fedaa\out/private.rs
+
+E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\deps\libserde-aa6de59814468569.rlib: C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\build\serde-0e596813585fedaa\out/private.rs
+
+E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\deps\libserde-aa6de59814468569.rmeta: C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\build\serde-0e596813585fedaa\out/private.rs
+
+C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\lib.rs:
+C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\integer128.rs:
+C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\mod.rs:
+C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\de.rs:
+C:\Users\wulin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229\src\private\ser.rs:
+E:\rust_project\wasm-study\data-type-2\target\wasm32-unknown-unknown\release\build\serde-0e596813585fedaa\out/private.rs:
+
+# env-dep:OUT_DIR=E:\\rust_project\\wasm-study\\data-type-2\\target\\wasm32-unknown-unknown\\release\\build\\serde-0e596813585fedaa\\out
