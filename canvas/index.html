@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Canvas 与动画</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        max-width: 1000px;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.7;
+        color: #1f2933;
+        background: #f7f9fc;
+      }
+      h1 { font-size: 1.5rem; }
+      .stats {
+        display: flex;
+        gap: 1.5rem;
+        font-variant-numeric: tabular-nums;
+        color: #486581;
+        margin-bottom: 0.75rem;
+      }
+      .stats strong { color: #102a43; }
+      canvas {
+        display: block;
+        width: min(960px, 100%);
+        aspect-ratio: 4 / 3;
+        background: #0b1020;
+        border-radius: 10px;
+        image-rendering: pixelated;
+        cursor: crosshair;
+        box-shadow: 0 8px 24px rgba(16, 42, 67, 0.18);
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin: 1rem 0;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        font-size: 0.95rem;
+        border: 1px solid #bcccdc;
+        border-radius: 8px;
+        background: white;
+        cursor: pointer;
+      }
+      button:hover { border-color: #627d98; }
+      .hint { color: #627d98; font-size: 0.9rem; }
+      code { background: #e8eef5; padding: 0.1rem 0.35rem; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <h1>Canvas 与动画</h1>
+    <p class="hint">
+      Rust 在 wasm 线性内存里维护 RGBA 帧缓冲，JS 通过
+      <code>Uint8ClampedArray</code> 视图零拷贝读取。左键拖动画细胞，右键拖动擦除。
+    </p>
+
+    <div class="stats">
+      <span>代数 <strong id="generation">0</strong></span>
+      <span>人口 <strong id="population">0</strong></span>
+      <span>FPS(每秒帧数) <strong id="fps">0</strong></span>
+    </div>
+
+    <canvas id="life"></canvas>
+
+    <div class="controls">
+      <button id="pause">暂停</button>
+      <button id="step">单步</button>
+      <button id="random">随机</button>
+      <button id="clear">清空</button>
+    </div>
+    <script type="module" src="./life_js.js"></script>
+  </body>
+</html>
