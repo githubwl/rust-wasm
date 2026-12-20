@@ -178,6 +178,10 @@ impl Life {
         unsafe { js_sys::Uint8Array::view(&self.pixels) }
     }
 
+    pub fn pixels_vec(&self) -> Vec<u8> {
+        self.pixels.clone()
+    }
+
     // 渲染 将细胞的存活状态及年龄 映射到像素数组
     fn render(&mut self) {
         for (index, &cell) in self.cells.iter().enumerate() {

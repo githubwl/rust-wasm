@@ -26,7 +26,7 @@ console_error_panic_hook = "0.1"
 
 ## 2. Rust侧代码
 
-后面不再贴完整代码，只贴关键代码。可在对应的项目中查看。
+代码有点多就不贴完整代码，只贴关键代码。可在对应的项目中查看。
 
 定义生命游戏结构体
 
@@ -59,19 +59,27 @@ pub fn pixels(&self) -> js_sys::Uint8ClampedArray {
     unsafe { js_sys::Uint8ClampedArray::view(&self.pixels) }
 }
 ```
-
+这里是关键点，wasm与js交换数据的方式。
 `Uint8ClampedArray::view` 不复制数据，它创建的 JS TypedArray **直接指向 wasm 线性内存**。
 
 ### 代价与风险
 
 `unsafe` 不是装饰：
 
-- 如果 `pixels` 被重新分配（`Vec` 扩容、被移动），视图会悬空；
+- 如果 `pixels` 被重新分配（`Vec` 扩容、被移动），视图会悬空；所以`pixels`的大小不能变，只能修改它的内容。
 - 如果 wasm 内存 `grow`（任何新的分配都可能触发），**整块内存会换位置**，旧视图全部失效。
 
 所以共享视图必须是：**缓冲区提前分配好，渲染循环里不做分配**。我们的 `step()` 只写已有内存，满足这个条件。
 
 当然，pixels方法也可以返回`Vec<u8>`,这样数据从wasm内存到js内存完整的过一遍。
+
+```rust
+pub fn pixels_vec(&self) -> Vec<u8> {
+	self.pixels.clone()
+}
+```
+
+
 
 这样的话，如果一个320×240的世界，每帧就是307K(320 * 240 * 4,一个细胞占4字节，RGBA)。
 
@@ -91,7 +99,7 @@ let mut next = self.cells.clone();
 std::mem::swap(&mut self.cells, &mut self.next);
 ```
 
-这样cells集合拿到最新的数据，next的数据是新的旧的不重要。
+这样cells集合拿到最新的数据，next的数据是什么都不重要。
 
 swap函数的作用是零成本交换，不拷贝数组内容。只交换两个 `Vec` 的指针/长度/容量（3 个机器字），不碰元素数据，代价O(1),非常高效。
 
@@ -106,6 +114,23 @@ swap函数的作用是零成本交换，不拷贝数组内容。只交换两个 
 ## 3. Js侧代码
 
 这个例子的Js代码稍微有点长，我把它单独写了一个life.js文件。
+
+*构造ImageData*
+
+```js
+// 零拷贝：Rust 返回的是 wasm 内存上的 Uint8Array 视图。
+// ImageData 需要 Uint8ClampedArray，于是在同一个 ArrayBuffer 上再包一层视图。
+const raw = life.pixels();
+const pixels = new Uint8ClampedArray(raw.buffer, raw.byteOffset, raw.byteLength);
+const image = new ImageData(pixels, life.width, life.height);
+```
+
+然后每一帧动画都重新设置内容
+
+```js
+ctx.putImageData(image, 0, 0);
+```
+
 ***\*JS 驱动** **`requestAnimationFrame`****，Rust 提供确定性的** **`step()`*****\***。
 
 ```js
@@ -180,6 +205,8 @@ Js版本
 可以继续加大游戏的长和宽的值，差异效果会更明显。
 
 由此可知，wasm在密集计算任务下的性能要高于js。（这是继续研究wasm的动力呀😂）
+
+还是哪句话，wasm只是一种选择，能用JS就用JS，当JS没法满足需求时再考虑wasm。
 
 
 
