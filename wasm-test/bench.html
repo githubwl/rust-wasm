@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>性能基准</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        max-width: 760px;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+        line-height: 1.7;
+        color: #1f2933;
+        background: #f7f9fc;
+      }
+      h1 { font-size: 1.5rem; }
+      pre {
+        background: #102a43;
+        color: #d9e2ec;
+        border-radius: 10px;
+        padding: 1.25rem;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+      code { background: #e8eef5; padding: 0.1rem 0.35rem; border-radius: 4px; }
+      .hint { color: #627d98; font-size: 0.9rem; }
+      a { color: #2f6f9f; }
+    </style>
+  </head>
+  <body>
+    <h1>性能基准</h1>
+    <p class="hint">
+      320×240 网格，先预热 30 帧，再跑 5 轮、每轮 300 次。
+      比较 <code>step()</code>（计算 + render）、<code>stepSilent()</code>（只计算）
+      和 <code>population</code> getter（每次扫描全网格）。
+    </p>
+    <p class="hint">
+      要对比 dev：在 <code>wasm-test</code> 项目跟目录下运行
+      <code>wasm-pack build --target web --out-dir ./pkg-dev --dev</code>，
+      再打开 <code>bench.html?pkg=dev</code>。
+    </p>
+    <pre id="out">running...</pre>
+    <script type="module" src="./bench.js"></script>
+  </body>
+</html>
