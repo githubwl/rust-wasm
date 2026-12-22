@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust + WASM · Web Worker</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Rust + WASM · Web Worker</h1>
+        <p class="hint">
+          640×480，约 30 万格。计算跑在 Worker 自己的 wasm 实例里，
+          主线程只负责发消息和显示像素。
+        </p>
+      </header>
+
+      <section class="stats">
+        <span>代数 <strong id="generation">0</strong></span>
+        <span>人口 <strong id="population">0</strong></span>
+        <span>单步 <strong id="compute">—</strong> ms</span>
+        <span>心跳 <strong id="heartbeat">0</strong></span>
+      </section>
+
+      <canvas id="life"></canvas>
+
+      <div class="controls">
+        <label class="mode">
+          模式
+          <select id="mode-select">
+            <option value="worker" selected>Worker</option>
+            <option value="main">主线程</option>
+          </select>
+        </label>
+        <button id="pause">暂停</button>
+        <button id="step">单步</button>
+        <button id="random">随机</button>
+        <button id="clear">清空</button>
+        <button id="stress">连续 60 步</button>
+      </div>
+
+      <p class="hint" id="status">正在启动 Worker…</p>
+      <p class="hint">
+        左键拖动画细胞，右键拖动擦除。点“连续 60 步”对比两种模式：
+        主线程模式下“心跳”会停住，Worker 模式下它会继续跳。
+      </p>
+    </main>
+
+    <script type="module" src="./src/main-worker.ts"></script>
+  </body>
+</html>
