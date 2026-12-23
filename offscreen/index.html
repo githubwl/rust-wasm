@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rust + WASM · OffscreenCanvas</title>
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Rust + WASM · OffscreenCanvas</h1>
+        <p class="hint">
+          主线程把 canvas 的控制权交给 Worker。像素留在 Worker 的 wasm 内存里，
+          Worker 直接 <code>putImageData</code>，不再往主线程传任何图像数据。
+        </p>
+      </header>
+
+      <section class="stats">
+        <span>代数 <strong id="generation">0</strong></span>
+        <span>人口 <strong id="population">0</strong></span>
+        <span>计算 <strong id="step-time">—</strong> ms</span>
+        <span>绘制 <strong id="render-time">—</strong> ms</span>
+        <span>帧/秒 <strong id="fps">0</strong></span>
+        <span>心跳 <strong id="heartbeat">0</strong></span>
+      </section>
+
+      <canvas id="life"></canvas>
+
+      <div class="controls">
+        <button id="pause">暂停</button>
+        <button id="step">单步</button>
+        <button id="random">随机</button>
+        <button id="clear">清空</button>
+        <button id="stress">连续 600 步</button>
+      </div>
+
+      <p class="hint" id="status">正在启动 Worker…</p>
+      <p class="hint">
+        左键拖动画细胞，右键拖动擦除。点“连续 600 步”：Worker 忙的时候，
+        主线程的“心跳”仍然继续跳，页面也仍然响应输入。
+      </p>
+    </main>
+
+    <script type="module" src="/src/offscreen-main.ts"></script>
+  </body>
+</html>
