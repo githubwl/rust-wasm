@@ -1,0 +1,8 @@
+[workspace]
+resolver = "3"
+members = ["core", "cli", "web", "wasmtime-use"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
